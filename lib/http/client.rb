@@ -1,7 +1,8 @@
 require 'socket'
+require_relative 'request'
 
 socket = TCPSocket.new 'www.example.com', 80
-socket.write("GET / HTTP/1.1\r\nHost: www.example.com\r\nConnection: close\r\n\r\n")
+socket.write(Request.new(method: 'get', host: 'www.example.com'))
 while line = socket.gets
   puts line
 end
